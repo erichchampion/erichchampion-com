@@ -6,7 +6,8 @@ test.describe("Short links", () => {
     const response = await request.get("/go/book-assets", { maxRedirects: 0 });
 
     expect(response.status()).toBe(307);
-    expect(response.headers()["location"]).toBe(goLinks["book-assets"]);
+    // The route normalises the URL, e.g. adding a slash to a bare origin.
+    expect(response.headers()["location"]).toBe(new URL(goLinks["book-assets"]).href);
   });
 
   test("shows a 404 page with a home link for unknown slugs", async ({ page }) => {
