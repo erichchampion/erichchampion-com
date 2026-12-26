@@ -9,6 +9,7 @@ describe("go links", () => {
   });
 
   it("looks up a link regardless of case", () => {
+    expect(goLinks["book-assets"]).toBeDefined();
     expect(findGoLink("Book-Assets")).toBe(goLinks["book-assets"]);
   });
 
