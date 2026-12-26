@@ -8,8 +8,13 @@ const notFoundPage = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Link not found | Erich Champion</title>
 <style>
-  :root { color-scheme: light dark; }
-  body { font-family: system-ui, sans-serif; text-align: center; padding: 4rem 1rem; }
+  /* Solarized colours, copied from globals.css. */
+  :root { color-scheme: light dark; --bg: #fdf6e3; --fg: #657b83; --accent: #268bd2; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #002b36; --fg: #eee8d5; --accent: #2aa198; }
+  }
+  body { background: var(--bg); color: var(--fg); font-family: system-ui, sans-serif; text-align: center; padding: 4rem 1rem; }
+  a { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -21,10 +26,10 @@ const notFoundPage = `<!DOCTYPE html>
 
 export async function GET(
   _request: Request,
-  { params }: { params: Promise<{ slug: string[] }> },
+  { params }: { params: Promise<{ slug?: string[] }> },
 ) {
   const { slug } = await params;
-  const destination = findGoLink(slug.join("/"));
+  const destination = findGoLink(slug?.join("/") ?? "");
   if (!destination) {
     return new Response(notFoundPage, {
       status: 404,

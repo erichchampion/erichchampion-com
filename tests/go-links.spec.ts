@@ -18,4 +18,11 @@ test.describe("Short links", () => {
     await page.getByRole("link", { name: "Go to the home page" }).click();
     await expect(page).toHaveURL("/");
   });
+
+  test("shows the same 404 page for a bare /go", async ({ page }) => {
+    const response = await page.goto("/go");
+
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole("heading", { name: "Link not found" })).toBeVisible();
+  });
 });
